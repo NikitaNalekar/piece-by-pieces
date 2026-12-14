@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Piece by Pieces</title>
+<meta name="claude:search" content="Piece by Pieces is a jigsaw puzzle website built around famous public-domain paintings such as the Mona Lisa, The Scream and Girl with a Pearl Earring. Visitors pick a painting, then drag interlocking 4 by 4 pieces onto a board where the right spot snaps them in. Black gallery-style design with tilted floating paintings, serif headings in sentence case, large painting cards and an all-puzzles page grouped by painter. Similar to an art museum website crossed with an online jigsaw game.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--sans:Inter,system-ui,sans-serif;--serif:Inter,system-ui,sans-serif;--brand-sans:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,sans-serif;--brand-serif:"Instrument Serif",Georgia,serif;--bg:#0a0a0a;--bg2:#141414;--ink:#f8f7f6;--mute:#94918f;--line:#2a2a2a;--slot:#1b1b1b;--max:1280px}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip}
+a{color:inherit}img{display:block;max-width:100%}
+h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.02em;line-height:1.05;margin:0}
+h2{font-size:clamp(30px,4.2vw,44px)}
+.it{font-family:var(--serif);font-style:italic;font-weight:400}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 clamp(16px,3vw,24px)}
+.pill{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 22px;border-radius:999px;font:500 15px var(--sans);text-decoration:none;border:1px solid var(--ink);color:var(--ink);background:transparent;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s}
+.pill:hover,.pill.solid{background:var(--ink);color:var(--bg)}
+.pill.solid:hover{background:#d9d6d2}
+.pill svg{width:12px;height:12px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.sub{color:var(--mute);margin:10px 0 0;max-width:34em}
+#v-home .sub{font-family:Inter,sans-serif;font-size:14px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:fixed;inset:0 0 auto;z-index:30;mix-blend-mode:difference;pointer-events:none}.top a{pointer-events:auto}
+.top .wrap{display:flex;align-items:center;height:72px}
+.logo{font:600 18px var(--brand-sans);text-transform:uppercase;text-decoration:none;letter-spacing:.01em;color:#fff}
+.logo .it{font-family:var(--brand-serif);font-weight:400;font-size:19px;text-transform:none;margin-left:2px}
+</style>
+<header class="top"><div class="wrap"><a class="logo" href="#home">Piece <span class="it">by Pieces</span></a></div></header>
+
+<!-- HOME -->
+<main id="v-home">
+<style>
+.hero{position:relative;min-height:max(640px,100svh);display:grid;place-items:center;text-align:center;overflow:hidden;perspective:1200px}
+.hero .txt{position:relative;z-index:2;padding:0 20px}
+.hero h1{font-family:var(--brand-serif);font-weight:400;letter-spacing:0;text-transform:uppercase;font-size:clamp(44px,6.4vw,84px)}
+.hero p{font:400 clamp(15px,calc(1.7vw - 2px),20px)/1.45 Inter,sans-serif;letter-spacing:-.01em;color:var(--mute);max-width:24em;margin:18px auto 30px}
+.fl{position:absolute;z-index:1;width:calc(var(--w)*1.05);transform:rotateY(var(--ry)) rotate(var(--r));animation:bob 9s ease-in-out infinite alternate;animation-delay:var(--d)}
+.fl img{width:100%;box-shadow:0 20px 40px #000c;transition:transform .4s}
+.fl:hover img{transform:scale(1.06)}
+@keyframes bob{to{translate:0 -14px}}
+@media(max-width:700px){.fl{width:calc(var(--w)*2.205)}.hero .fl{left:var(--ml)!important;top:var(--mt)!important}.fl.x{display:none}}
+</style>
+<section class="hero" id="hero">
+  <div class="txt">
+    <h1>Piece by Pieces</h1>
+    <p>A little puzzle break. See how well you know the world's most famous paintings.</p>
+    <a class="pill solid" href="#play-mona-lisa">Start puzzle <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 10 10 2M4 2h6v6"/></svg></a>
+  </div>
+</section>
+
+<style>
+.about{position:relative;min-height:clamp(560px,90vh,820px);display:grid;place-items:center;overflow:hidden}
+.about p{position:relative;z-index:2;max-width:28em;text-align:center;font:400 clamp(18px,calc(2.3vw - 2px),28px)/1.4 Inter,sans-serif;letter-spacing:-.015em;margin:0 20px}
+.about p span{color:#4a4948;transition:color .3s}
+.about p span.on{color:var(--ink)}
+.about .fl{animation-duration:11s}
+@media(max-width:700px){.about{min-height:520px}}
+</style>
+<section class="about" id="about">
+  <p id="aboutTxt">Piece by Pieces is a quiet corner for a short break. Pick a masterpiece, watch it fall into jigsaw pieces, then put it back together one snap at a time.</p>
+</section>
+
+<style>
+.feat{padding:clamp(64px,9vw,110px) 0}
+#v-home .wrap{max-width:1344px}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px 24px;margin-bottom:clamp(28px,4vw,44px)}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(14px,2vw,24px) clamp(12px,1.6vw,20px)}
+.card{text-decoration:none;display:block;grid-column:span 2}
+.card.big{grid-column:span 3}
+.card .im{position:relative;overflow:hidden;aspect-ratio:4/5;background:var(--bg2)}
+.card[data-state=solved] .im::after,.card[data-state=progress] .im::after{position:absolute;top:10px;right:10px;padding:5px 11px;border-radius:999px;font:500 12px var(--sans);letter-spacing:.01em}
+.card[data-state=solved] .im::after{content:"✓ Solved";background:#f8f7f6;color:#0a0a0a}
+.card[data-state=progress] .im::after{content:"In progress";background:#0a0a0acc;color:#f8f7f6;border:1px solid #ffffff55}
+.card.big .im{aspect-ratio:1/1.05}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.card:hover img{transform:scale(1.05)}
+.card h3{font:400 clamp(19px,1.9vw,24px)/1.2 var(--serif);margin:14px 0 4px}
+.card h3 .it{font-weight:400;text-transform:none}
+.card .by{font-size:14px;color:var(--mute)}
+@media(max-width:700px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card,.card.big{grid-column:span 1}}
+</style>
+
+<style>
+.pick{padding:clamp(64px,9vw,110px) 0}
+.pgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(18px,2.2vw,28px) clamp(12px,1.6vw,20px)}
+.pgrid .card{grid-column:auto}
+.pgrid .card .im{aspect-ratio:1}
+.pgrid .card h3{font-size:clamp(17px,1.5vw,20px)}
+.pgrid .card .by{font-size:13px}
+@media(max-width:1000px){.pgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="pick"><div class="wrap">
+  <div class="head"><div><h2>Choose one painting</h2><p class="sub" id="pickSub"></p></div>
+  <a class="pill" href="#puzzles">All puzzles <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 10 10 2M4 2h6v6"/></svg></a></div>
+  <div class="pgrid" id="pgrid"></div>
+</div></section>
+
+<style>
+.cta{padding:clamp(72px,10vw,130px) 0;text-align:center}
+.cta .sub{margin:14px auto 28px}
+.row9{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;margin-top:clamp(40px,6vw,64px);align-items:center}
+.row9 a{overflow:hidden}
+.row9 a:nth-child(odd){aspect-ratio:3/4}.row9 a:nth-child(even){aspect-ratio:1}
+.row9 img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.row9 a:hover img{transform:scale(1.07)}
+@media(max-width:700px){.row9{grid-template-columns:repeat(3,minmax(0,1fr))}.row9 a:nth-child(n+7){display:none}}
+</style>
+<section class="cta"><div class="wrap">
+  <h2>Ready to explore?</h2>
+  <p class="sub" id="ctaSub"></p>
+  <a class="pill solid" href="#puzzles">Explore all puzzles <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 10 10 2M4 2h6v6"/></svg></a>
+  <div class="row9" id="row9"></div>
+</div></section>
+</main>
+
+<!-- ALL PUZZLES -->
+<main id="v-puzzles" hidden>
+<style>
+.allp{padding:clamp(110px,14vw,150px) 0 90px}
+.allp h1{font-size:clamp(40px,6vw,72px)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px;margin:26px 0 12px}
+.chips .pill{flex:none;font-size:13px;border-color:var(--line)}
+.chips .pill[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.group{padding:36px 0;border-top:1px solid var(--line)}
+.group h2{font-size:clamp(24px,3vw,32px)}
+.group .n{color:var(--mute);margin:6px 0 22px}
+.group .grid{grid-template-columns:repeat(auto-fill,minmax(min(240px,40vw),1fr))}
+.group .card{grid-column:auto}
+</style>
+<section class="allp"><div class="wrap">
+  <a class="pill" href="#home">← Home</a>
+  <h1 style="margin-top:26px">All puzzles</h1>
+  <p class="sub">Every painting, grouped by the painter who made it.</p>
+  <div class="chips" id="chips" role="group" aria-label="Filter by painter"></div>
+  <div id="groups"></div>
+</div></section>
+</main>
+
+<!-- PLAY -->
+<main id="v-play" hidden>
+<style>
+.play{padding:96px 0 80px;--bw:min(520px,calc(100vw - 60px));--bh:var(--bw);--n:3}
+.ptop{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin:24px 0 28px}
+.ptop h1{font-size:clamp(30px,4.4vw,52px)}
+.ptop .by{color:var(--mute);font-size:17px;margin-top:8px}
+.stats{display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 22px;color:var(--mute);font-size:13px}
+.cnt{display:flex;align-items:center;gap:10px;color:var(--ink);font-size:15px}
+.stepper{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;border:1.5px solid var(--ink);border-radius:12px}
+.stepper button{min-width:36px;min-height:40px;border:0;background:none;color:var(--ink);font:400 19px var(--sans);cursor:pointer;border-radius:8px}
+.stepper button:hover{background:#ffffff1a}.stepper button:disabled{opacity:.3;cursor:default}
+.stats .stepper b{min-width:24px;text-align:center;font:400 14px var(--sans)}
+.stats .pill[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.stats b{display:block;color:var(--ink);font:400 30px var(--serif);line-height:1.1}
+.game{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start}
+.frame{background:#1d1d1d;padding:12px;position:relative;flex:none;box-shadow:0 30px 60px #000}
+#board{width:var(--bw);height:var(--bh);display:grid;grid-template-columns:repeat(var(--n),1fr);grid-template-rows:repeat(var(--n),1fr);background:var(--slot);position:relative}
+.slot{border:1px dashed #ffffff1c;position:relative}
+.slot.hot{background:#ffffff22;border-color:#fff}
+#ghost{position:absolute;inset:0;background-size:100% 100%;opacity:0;transition:opacity .25s;pointer-events:none}
+#ghost.on{opacity:.25}
+.side{flex:1 1 300px;display:flex;flex-direction:column;gap:14px}
+#tray{position:relative;height:calc(var(--bh) + 24px);background:var(--bg2);touch-action:none;cursor:grab;overflow:hidden}
+.grp{position:absolute;pointer-events:none;filter:drop-shadow(0 3px 3px #000a)}
+.grp .pc{position:absolute;margin:0;filter:none}
+.grp.drag{position:fixed;z-index:50;filter:drop-shadow(0 10px 10px #000);will-change:left,top}
+.pc{width:var(--pwf);height:var(--phf);margin:0;display:block;flex:none;filter:drop-shadow(0 3px 3px #000a);pointer-events:none;user-select:none}
+.pc.drag{position:fixed;z-index:50;margin:0;filter:drop-shadow(0 10px 10px #000);will-change:left,top}
+.pc.done{position:absolute;margin:0;left:calc(var(--mg)*-1);top:calc(var(--mg)*-1);filter:none}
+@keyframes snap{0%{transform:scale(1.12);filter:brightness(1.5)}100%{transform:none;filter:none}}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.note{font-size:14px;color:var(--mute);margin:0}.note.mob{display:none}
+@media(max-width:700px){.note.desk{display:none}.note.mob{display:block}}
+.bcol{display:flex;flex-direction:column;align-items:center;flex:none;padding:calc(var(--fw) - 12px)}
+.bcol,.frame{--fw:calc(var(--bw)*.14)}
+.frame::after{content:"";position:absolute;inset:calc(12px - var(--fw));border:var(--fw) solid transparent;border-image:url(img/frame-square.webp) 227 223 222 223 stretch;opacity:0;transition:opacity .7s ease;pointer-events:none;z-index:3;filter:drop-shadow(0 18px 30px #000)}
+.frame.solved::after{opacity:1}
+#win{display:none;text-align:center;padding:calc(var(--fw) + 20px) 0 0}
+#win.on{display:block;animation:fade .8s ease-out .3s both}
+@keyframes fade{from{opacity:0}}
+#win h2{font-size:clamp(24px,3vw,36px)}
+#win p{color:var(--mute);margin:8px 0 20px;font-size:18px}
+#loading{position:absolute;inset:12px;display:grid;place-items:center;color:var(--mute)}
+.tnav{display:none;gap:8px;justify-content:flex-end;margin-bottom:-6px}
+.tnav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);font:500 20px var(--sans);cursor:pointer}
+@media(max-width:700px){.bcol,.frame{--fw:calc(var(--bw)*.09)}.bcol{padding:calc(var(--fw) - 12px) 0}.play{--bw:calc(100vw - 56px);padding-top:84px}.game{gap:14px}.frame{margin:0 auto}
+.ptop{margin:14px 0 14px;gap:8px}.ptop h1{font-size:28px}.ptop .by{font-size:15px;margin-top:4px}.stats{gap:16px}.stats b{font-size:20px}
+#tray{height:128px;display:flex;align-items:center;overflow-x:auto;overflow-y:hidden;touch-action:none;padding:10px 14px;gap:0;scrollbar-width:thin;overscroll-behavior-x:contain}
+#tray .grp{position:relative;flex:none}
+#tray .grp:first-child{margin-left:0!important}
+.bcol{padding-bottom:6px}.game{gap:10px}
+.play .wrap>.pill{min-height:34px;padding:0 14px;font-size:13px;gap:6px}
+.stats{flex-wrap:nowrap;align-items:center;gap:8px;width:100%}
+.cnt{gap:6px;font-size:13px}
+.stepper{min-height:38px;padding:0 2px}.stepper button{min-width:30px;min-height:36px}
+.stats .pill{min-height:38px;padding:0 12px;font-size:13px;gap:6px}.stats .pill svg{width:15px!important;height:15px!important}}
+</style>
+<section class="play"><div class="wrap">
+  <a class="pill" href="#puzzles">← All puzzles</a>
+  <div class="ptop">
+    <div><h1 id="ptitle"></h1><div class="by" id="pby"></div></div>
+    <div class="stats"><div class="cnt"><span>pieces:</span><span class="stepper"><button id="plus" aria-label="More pieces">+</button><b id="pn">9</b><button id="minus" aria-label="Fewer pieces">-</button></span></div>
+      <button class="pill" id="peek" aria-pressed="false"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" style="width:18px;height:18px"><path d="M9.5 16.5a6 6 0 1 1 7 0V19h-7z"/><path d="M10 21.5h6M11 24h4"/></svg>Hint</button>
+      <button class="pill" id="shuffle"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" style="width:18px;height:18px"><path d="M21 13a8 8 0 1 1-2.4-5.7"/><path d="M19 3v4.5h-4.5"/></svg>Reset</button></div>
+  </div>
+  <div class="game">
+    <div class="bcol">
+    <div class="frame" id="frame">
+      <div id="board"><div id="ghost"></div></div>
+      <div id="loading">Loading painting…</div>
+    </div>
+    <div id="win" aria-live="polite"><h2>Congratulations! You did it.</h2><div class="row" style="justify-content:center;margin-top:20px"><button class="pill solid" id="next">Next puzzle</button><button class="pill" id="again">Play again</button></div></div>
+    </div>
+    <div class="side">
+      <div id="tray" aria-label="Puzzle pieces"></div>
+      <p class="note desk">Move pieces anywhere in this area. Line up two matching pieces and they join and move together. Drop one on its right spot on the board and it snaps in and locks.</p><p class="note mob">Scroll left to view all the pieces. Drop one on its right spot on the board and it snaps in and locks.</p>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<style>
+footer{border-top:1px solid var(--line);padding:40px 0 48px;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:center}
+footer nav{display:flex;flex-wrap:wrap;gap:20px}
+footer a{text-decoration:none}footer nav a:hover{color:var(--ink)}
+</style>
+<footer><div class="wrap">
+  <a class="logo" href="#home" style="color:var(--ink)">Piece <span class="it">by Pieces</span></a>
+  <nav><a href="#home">Home</a><a href="#puzzles">All puzzles</a><a href="#play-mona-lisa">Start puzzle</a></nav>
+  <span>All paintings shown are public-domain works. © 2026 Piece by Pieces. Designed by Nikita Nalekar.</span>
+</div></footer>
+
+<script>
+{
+const P=[
+ {id:'mona-lisa',t:'Mona Lisa',a:'Leonardo da Vinci',y:'c. 1503–1519',p:1},
+ {id:'the-scream',t:'The Scream',a:'Edvard Munch',y:'1893',p:1},
+ {id:'girl-with-a-pearl-earring',t:'Girl with a Pearl Earring',a:'Johannes Vermeer',y:'c. 1665',p:1},
+ {id:'the-swing',t:'The Swing',a:'Jean-Honoré Fragonard',y:'1767',p:1},
+ {id:'american-gothic',t:'American Gothic',a:'Grant Wood',y:'1930',p:1},
+ {id:'night-watch',t:'The Night Watch',a:'Rembrandt van Rijn',y:'1642',p:1},
+ {id:'starry-night',t:'The Starry Night',a:'Vincent van Gogh',y:'1889',p:1},
+ {id:'the-kiss',t:'The Kiss',a:'Gustav Klimt',y:'1907–1908',p:1},
+ {id:'impression-sunrise',t:'Impression, Sunrise',a:'Claude Monet',y:'1872',p:1},
+ {id:'napoleon-alps',t:'Napoleon Crossing the Alps',a:'Jacques-Louis David',y:'1801',p:1},
+ {id:'galatea',t:'The Triumph of Galatea',a:'Raphael',y:'c. 1514',p:1},
+ {id:'wanderer',t:'Wanderer above the Sea of Fog',a:'Caspar David Friedrich',y:'c. 1818',p:1},
+ {id:'view-of-toledo',t:'View of Toledo',a:'El Greco',y:'c. 1599–1600',p:1},
+ {id:'gross-clinic',t:'The Gross Clinic',a:'Thomas Eakins',y:'1875',p:1},
+ {id:'las-meninas',t:'Las Meninas',a:'Diego Velázquez',y:'1656',p:1},
+ {id:'laughing-cavalier',t:'The Laughing Cavalier',a:'Frans Hals',y:'1624',p:1},
+ {id:'storm-galilee',t:'The Storm on the Sea of Galilee',a:'Rembrandt van Rijn',y:'1633',p:1},
+ {id:'watson-shark',t:'Watson and the Shark',a:'John Singleton Copley',y:'1778',p:1},
+ {id:'lady-ermine',t:'Lady with an Ermine',a:'Leonardo da Vinci',y:'c. 1489–1491',p:1},
+ {id:'tower-of-babel',t:'The Tower of Babel',a:'Pieter Bruegel the Elder',y:'c. 1563–1565',p:1},
+ {id:'lady-of-shalott',t:'The Lady of Shalott',a:'John William Waterhouse',y:'1888'},
+ {id:'hireling-shepherd',t:'The Hireling Shepherd',a:'William Holman Hunt',y:'1851'},
+ {id:'supper-emmaus',t:'Supper at Emmaus',a:'Caravaggio',y:'1601'},
+ {id:'water-lily-pond',t:'The Water Lily Pond',a:'Claude Monet',y:'1899'},
+ {id:'flaming-june',t:'Flaming June',a:'Frederic Leighton',y:'1895'},
+ {id:'cafe-terrace',t:'Café Terrace at Night',a:'Vincent van Gogh',y:'1888'},
+ {id:'birth-of-venus',t:'The Birth of Venus',a:'Sandro Botticelli',y:'c. 1484–1486'},
+ {id:'old-guitarist',t:'The Old Guitarist',a:'Pablo Picasso',y:'1903–1904'},
+ {id:'orphan-girl',t:'Orphan Girl at the Cemetery',a:'Eugène Delacroix',y:'c. 1823'},
+ {id:'the-milkmaid',t:'The Milkmaid',a:'Johannes Vermeer',y:'c. 1657–1658'},
+];
+const $=id=>document.getElementById(id), by=id=>P.find(p=>p.id===id);
+const src=p=>`img/${p.id}.jpg`, tall=p=>p.p?`img/${p.id}-p.jpg`:src(p);
+const card=(p,cls='')=>`<a class="card ${cls}" data-id="${p.id}" href="#play-${p.id}"><div class="im"><img src="${tall(p)}" alt="${p.t} by ${p.a}" loading="lazy"></div><h3>${p.t} <span class="it">— ${p.y}</span></h3><div class="by">${p.a}</div></a>`;
+const fl=(id,l,t,w,ry,r,d,x,ml=l,mt=t)=>{const p=by(id);return `<a class="fl${x?' x':''}" href="#play-${p.id}" aria-label="Play ${p.t}" style="left:${l}%;top:${t}%;--ml:${ml}%;--mt:${mt}%;--w:${w}vw;--ry:${ry}deg;--r:${r}deg;--d:${d}s"><img src="${tall(p)}" alt="" loading="lazy"></a>`};
+
+// hero: tilted paintings floating around the title
+$('hero').insertAdjacentHTML('afterbegin',[
+ fl('girl-with-a-pearl-earring',42,3,11,-14,-2,0,0,40,6),
+ fl('mona-lisa',3,14,13,28,-6,-2,0,2,12),
+ fl('the-swing',80,9,12,-28,4,-4,0,72,10),
+ fl('the-scream',4,60,11,24,3,-1,0,3,70),
+ fl('american-gothic',43,74,10.5,10,-3,-3,0,40,75),
+ fl('starry-night',75,62,16,-24,-4,-5,0,64,69),
+].join(''));
+// word-by-word light up as you scroll
+const at=$('aboutTxt');at.innerHTML=at.textContent.split(' ').map(w=>`<span>${w}</span>`).join(' ');
+const ws=[...at.children];
+function lit(){const r=at.getBoundingClientRect(),k=Math.min(1,Math.max(0,(innerHeight*.85-r.top)/(innerHeight*.55)));ws.forEach((w,i)=>w.classList.toggle('on',i<k*ws.length))}
+addEventListener('scroll',lit,{passive:true});lit();
+
+const slug=a=>a.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+{const n=['','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen','twenty','twenty-one','twenty-two','twenty-three','twenty-four','twenty-five','twenty-six','twenty-seven','twenty-eight','twenty-nine','thirty'],k=new Set(P.map(p=>p.a)).size;$('pickSub').textContent=`${(n[P.length]||P.length).replace(/^./,c=>c.toUpperCase())} puzzles. Tap one to start.`;$('ctaSub').textContent=`${(n[P.length]||P.length).replace(/^./,c=>c.toUpperCase())} puzzles, ${n[k]||k} painters, one piece at a time.`}
+$('pgrid').innerHTML=P.map(p=>`<a class="card" data-id="${p.id}" href="#play-${p.id}"><div class="im"><img src="${src(p)}" alt="${p.t} by ${p.a}" loading="lazy"></div><h3>${p.t}</h3><div class="by">${p.a} <span class="it">— ${p.y}</span></div></a>`).join('');
+$('row9').innerHTML=['the-kiss','wanderer','laughing-cavalier','tower-of-babel','lady-ermine','storm-galilee','las-meninas'].map(by).map(p=>`<a href="#play-${p.id}" aria-label="Play ${p.t}"><img src="${tall(p)}" alt="${p.t}" loading="lazy"></a>`).join('');
+
+// all puzzles, grouped by painter
+const painters=[...new Set(P.map(p=>p.a))];
+let filt='All';
+function renderAll(){
+  $('chips').innerHTML=['All',...painters].map(a=>`<button class="pill" aria-pressed="${a===filt}" data-a="${a}">${a}</button>`).join('');
+  $('groups').innerHTML=painters.filter(a=>filt==='All'||a===filt).map(a=>{const ps=P.filter(p=>p.a===a);
+    return `<div class="group"><h2>${a}</h2><p class="n">${ps.length} puzzle${ps.length>1?'s':''}</p><div class="grid">${ps.map(p=>card(p)).join('')}</div></div>`}).join('');
+}
+$('chips').onclick=e=>{const b=e.target.closest('.pill');if(b)location.hash=b.dataset.a==='All'?'puzzles':'painter-'+slug(b.dataset.a)};
+renderAll();
+
+// ---------- puzzle ----------
+let N=3;const M=.28;
+const board=$('board'),tray=$('tray'),ghost=$('ghost'),playEl=document.querySelector('.play');
+let img=null,cur=null,ox=0,oy=0,hot=null,placed=0,curP=null,loadTok=0;
+let IW=0,IH=0,SW=0,SH=0,K=0,MG=0,TS=.6,hE=[],vE=[];
+const KNOB=[[.40,0,.42,.06,.39,.12],[.33,.22,.42,.26,.5,.26],[.58,.26,.67,.22,.61,.12],[.58,.06,.60,0,.66,0]];
+const strip=()=>matchMedia('(max-width:700px)').matches;
+
+// ---- saved progress (this browser only) ----
+const KEY='pbp-progress-v3';
+let store={solved:{},prog:{}};
+try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&v.solved&&v.prog)store=v}catch(e){}
+try{const old=JSON.parse(localStorage.getItem('pbp-progress-v2'));if(old&&old.solved)Object.assign(store.solved,old.solved)}catch(e){}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}}
+function save(){
+  if(!curP||!img)return;
+  if(placed===N*N){store.solved[curP.id]=1;delete store.prog[curP.id]}
+  else{
+    const pl=[...board.querySelectorAll('.pc.done')].map(c=>+c.dataset.i);
+    const tr=[...tray.querySelectorAll('.grp')].map(g=>({m:g._m.slice(),x:+(+g._tx).toFixed(3),y:+(+g._ty).toFixed(3)}));
+    store.prog[curP.id]={n:N,h:hE,v:vE,pl,tr};
+  }
+  persist();badges();
+}
+function badges(){document.querySelectorAll('.card[data-id]').forEach(c=>{const id=c.dataset.id;c.dataset.state=store.solved[id]?'solved':store.prog[id]&&store.prog[id].pl.length?'progress':''})}
+
+// ---- piece drawing ----
+function edge(g,x0,y0,dx,dy,L,s){
+  const nx=dy,ny=-dx,Q=(u,w)=>[x0+dx*(L/2+(u-.5)*K)+nx*w*K*s,y0+dy*(L/2+(u-.5)*K)+ny*w*K*s];
+  if(s){g.lineTo(...Q(.34,0));for(const q of KNOB)g.bezierCurveTo(...Q(q[0],q[1]),...Q(q[2],q[3]),...Q(q[4],q[5]))}
+  g.lineTo(x0+dx*L,y0+dy*L);
+}
+function makeEdges(){const r=()=>Math.random()<.5?1:-1;hE=[...Array(N-1)].map(()=>[...Array(N)].map(r));vE=[...Array(N)].map(()=>[...Array(N-1)].map(r))}
+function geom(){SW=IW/N;SH=IH/N;K=Math.min(SW,SH);MG=K*M}
+const canv={};
+function pieceCanvas(i){
+  const r=Math.floor(i/N),c=i%N;
+  const top=r?-hE[r-1][c]:0,bot=r<N-1?hE[r][c]:0,left=c?-vE[r][c-1]:0,right=c<N-1?vE[r][c]:0;
+  const cv=document.createElement('canvas');cv.width=Math.ceil(SW+2*MG);cv.height=Math.ceil(SH+2*MG);cv.className='pc';cv.dataset.i=i;
+  const g=cv.getContext('2d'),path=new Path2D();
+  path.moveTo(MG,MG);edge(path,MG,MG,1,0,SW,top);edge(path,MG+SW,MG,0,1,SH,right);edge(path,MG+SW,MG+SH,-1,0,SW,bot);edge(path,MG,MG+SH,0,-1,SH,left);path.closePath();
+  g.save();g.clip(path);g.drawImage(img,MG-c*SW,MG-r*SH,IW,IH);g.restore();
+  g.lineJoin='round';g.strokeStyle='#ffffff70';g.lineWidth=Math.max(2,K*.02);g.stroke(path);g.strokeStyle='#00000080';g.lineWidth=1.5;g.stroke(path);
+  cv._path=path;cv.setAttribute('aria-label','Piece '+(i+1));canv[i]=cv;return cv;
+}
+
+// ---- groups: one or more joined pieces that move together in the tray ----
+function tsz(){const bw=board.clientWidth||1,cw=bw/N*TS,ch=board.clientHeight/N*TS,k=bw/IW;return {cw,ch,pw:Math.ceil(SW+2*MG)*k*TS,ph:Math.ceil(SH+2*MG)*k*TS,mg:MG*k*TS}}
+function makeGroup(m,tx,ty){const g=document.createElement('div');g.className='grp';g._m=m.slice();g._tx=tx;g._ty=ty;m.forEach(i=>g.appendChild(canv[i]));return g}
+function bounds(m){const cs=m.map(i=>i%N),rs=m.map(i=>Math.floor(i/N));return {c0:Math.min(...cs),r0:Math.min(...rs),c1:Math.max(...cs),r1:Math.max(...rs)}}
+function layoutGroup(g){
+  const s=tsz(),b=bounds(g._m),W=(b.c1-b.c0)*s.cw+s.pw,H=(b.r1-b.r0)*s.ch+s.ph;
+  for(const i of g._m){const cv=canv[i];cv.style.left=(i%N-b.c0)*s.cw+'px';cv.style.top=(Math.floor(i/N)-b.r0)*s.ch+'px';cv.style.width=s.pw+'px';cv.style.height=s.ph+'px'}
+  g.style.width=W+'px';g.style.height=H+'px';g._b=b;
+  if(g.classList.contains('drag')){g.style.zoom='';return}
+  if(!strip())g.style.zoom='';
+  if(strip()){g.style.left=g.style.top='';const z=Math.min(1,108/H);g.style.zoom=z<1?z:'';g.style.margin=`0 ${-s.mg*.85}px`}
+  else{g.style.margin='0';const tr=tray.getBoundingClientRect();g.style.left=Math.max(0,tr.width-W)*g._tx+'px';g.style.top=Math.max(0,tr.height-H)*g._ty+'px'}
+}
+function setPos(g,left,top){const tr=tray.getBoundingClientRect(),W=g.offsetWidth,H=g.offsetHeight;g._tx=Math.min(1,Math.max(0,left/Math.max(1,tr.width-W)));g._ty=Math.min(1,Math.max(0,top/Math.max(1,tr.height-H)));layoutGroup(g)}
+const groupOf=i=>{const c=canv[i];return c&&c.parentNode&&c.parentNode.classList&&c.parentNode.classList.contains('grp')?c.parentNode:null};
+
+function sizes(){
+  if(!img)return;const bw=board.clientWidth;if(!bw)return;const k=bw/IW;
+  const pw=Math.ceil(SW+2*MG)*k,ph=Math.ceil(SH+2*MG)*k;
+  playEl.style.setProperty('--pwf',pw+'px');playEl.style.setProperty('--phf',ph+'px');playEl.style.setProperty('--mg',MG*k+'px');
+  const r=tray.getBoundingClientRect();
+  TS=strip()?Math.min(.9,104/ph):r.width?Math.min(.78,Math.sqrt(.6*r.width*r.height/(N*N*pw*ph))):.6;
+  tray.querySelectorAll('.grp').forEach(layoutGroup);
+}
+addEventListener('resize',sizes);
+function nUI(){playEl.style.setProperty('--n',N);$('pn').textContent=N*N;$('minus').disabled=N<=2;$('plus').disabled=N>=6}
+function setN(v){N=Math.max(2,Math.min(6,v));nUI();start()}
+$('plus').onclick=()=>setN(N+1);$('minus').onclick=()=>setN(N-1);
+function slots(){board.querySelectorAll('.slot,.pc').forEach(s=>s.remove());for(let i=0;i<N*N;i++){const s=document.createElement('div');s.className='slot';s.dataset.i=i;board.appendChild(s)}}
+function clearUI(){tray.innerHTML='';placed=0;$('win').classList.remove('on');$('frame').classList.remove('solved');ghost.classList.remove('on');$('peek').setAttribute('aria-pressed','false')}
+function placeOnBoard(i,from){
+  const cv=canv[i];cv.style.left=cv.style.top=cv.style.width=cv.style.height='';cv.classList.add('done');
+  board.querySelector(`.slot[data-i="${i}"]`).appendChild(cv);placed++;if(from)flip(cv,from);
+}
+function start(){
+  nUI();slots();clearUI();
+  if(!img)return;
+  geom();makeEdges();
+  for(let i=0;i<N*N;i++)pieceCanvas(i);
+  [...Array(N*N).keys()].sort(()=>Math.random()-.5).forEach(i=>tray.appendChild(makeGroup([i],Math.random(),Math.random())));
+  sizes();save();
+}
+function restore(s){
+  N=s.n;nUI();slots();clearUI();geom();hE=s.h;vE=s.v;
+  for(let i=0;i<N*N;i++)pieceCanvas(i);
+  s.pl.forEach(i=>placeOnBoard(i));
+  const seen=new Set(s.pl);
+  for(const g of s.tr){const m=g.m.filter(i=>i>=0&&i<N*N&&!seen.has(i));m.forEach(i=>seen.add(i));if(m.length)tray.appendChild(makeGroup(m,g.x,g.y))}
+  for(let i=0;i<N*N;i++)if(!seen.has(i))tray.appendChild(makeGroup([i],Math.random(),Math.random()));
+  sizes();
+}
+function play(p){
+  curP=p;$('ptitle').textContent=p.t;$('pby').textContent=p.a+', '+p.y;
+  ghost.style.backgroundImage=`url(${src(p)})`;
+  img=null;slots();clearUI();$('loading').hidden=false;$('loading').textContent='Loading painting…';
+  const tok=++loadTok,im=new Image();
+  im.onload=()=>{if(tok!==loadTok)return;img=im;IW=im.naturalWidth;IH=im.naturalHeight;$('loading').hidden=true;
+    const s=store.prog[p.id];let ok=false;
+    try{if(s&&s.n>=2&&s.n<=6&&s.h.length===s.n-1&&s.v.length===s.n&&Array.isArray(s.tr)){restore(s);ok=true}}catch(e){}
+    if(!ok)start()};
+  im.onerror=()=>{$('loading').textContent='Could not load this painting.'};
+  im.src=src(p);
+}
+
+// ---- dragging ----
+function slotAt(x,y){
+  const r=board.getBoundingClientRect();
+  if(x<r.left||y<r.top||x>=r.right||y>=r.bottom)return null;
+  return board.querySelector(`.slot[data-i="${Math.floor((y-r.top)/r.height*N)*N+Math.floor((x-r.left)/r.width*N)}"]`);
+}
+function pick(x,y){
+  for(const g of [...tray.querySelectorAll('.grp')].reverse())for(const cv of g.children){
+    const r=cv.getBoundingClientRect();
+    if(x<r.left||y<r.top||x>=r.right||y>=r.bottom)continue;
+    if(cv.getContext('2d').isPointInPath(cv._path,(x-r.left)/r.width*cv.width,(y-r.top)/r.height*cv.height))return {g,cv};
+  }
+  return null;
+}
+function grab(hit,d,e){
+  const g=hit.g;g.style.transition=g.style.transform='';
+  const z=parseFloat(g.style.zoom)||1,r0=g.getBoundingClientRect();g.style.zoom='';
+  const r={left:d.clientX-(d.clientX-r0.left)/z,top:d.clientY-(d.clientY-r0.top)/z};
+  const ph=document.createElement('div');ph.style.display='none';ph.id='ph';g.after(ph);
+  g.classList.add('drag');g.style.margin='0';cur={g,cv:hit.cv};playEl.appendChild(g);
+  ox=d.clientX-r.left;oy=d.clientY-r.top;move(e);
+  addEventListener('pointermove',move);addEventListener('pointerup',drop);addEventListener('pointercancel',drop);
+}
+tray.addEventListener('pointerdown',e=>{
+  if(cur)return;const hit=pick(e.clientX,e.clientY);
+  if(!hit){if(strip()&&e.pointerType!=='mouse'){const sx=e.clientX,sl=tray.scrollLeft;const mv=v=>{tray.scrollLeft=sl-(v.clientX-sx)};const off=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',off);removeEventListener('pointercancel',off)};addEventListener('pointermove',mv);addEventListener('pointerup',off);addEventListener('pointercancel',off)}return}
+  if(strip()&&e.pointerType!=='mouse'){
+    // phones: a sideways swipe scrolls the strip, any other pull picks the piece up
+    const sx=e.clientX,sy=e.clientY,sl=tray.scrollLeft;let mode=0;
+    const off=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',off);removeEventListener('pointercancel',off)};
+    const mv=v=>{const dx=v.clientX-sx,dy=v.clientY-sy;
+      if(mode===1){tray.scrollLeft=sl-dx;return}
+      if(Math.abs(dx)>8&&Math.abs(dx)>2.5*Math.abs(dy)){mode=1;tray.scrollLeft=sl-dx;return}
+      if(Math.hypot(dx,dy)>8){off();grab(hit,e,v)}};
+    addEventListener('pointermove',mv);addEventListener('pointerup',off);addEventListener('pointercancel',off);return;
+  }
+  e.preventDefault();grab(hit,e,e);
+});
+function move(e){
+  if(!cur)return;cur.g.style.left=(e.clientX-ox)+'px';cur.g.style.top=(e.clientY-oy)+'px';
+  const r=cur.cv.getBoundingClientRect(),s=slotAt(r.left+r.width/2,r.top+r.height/2);
+  if(hot!==s){hot&&hot.classList.remove('hot');hot=s&&!s.children.length?s:null;hot&&hot.classList.add('hot')}
+}
+function flip(el,from){const to=el.getBoundingClientRect();if(!to.width)return;el.style.transition='none';el.style.transformOrigin='0 0';el.style.transform=`translate(${from.left-to.left}px,${from.top-to.top}px) scale(${from.width/to.width},${from.height/to.height})`;void el.offsetWidth;el.style.transition='transform .22s cubic-bezier(.2,.7,.3,1)';el.style.transform='';el.addEventListener('transitionend',()=>{el.style.transition='';el.style.transformOrigin=''},{once:true})}
+function win(){$('frame').classList.add('solved');$('win').classList.add('on');ghost.classList.remove('on');$('peek').setAttribute('aria-pressed','false')}
+// find a group in the tray that the dropped group lines up with
+function findJoin(g){
+  const s=tsz(),tol=Math.min(s.cw,s.ch)*(strip()?.6:.38);
+  for(const i of g._m){
+    const ri=canv[i].getBoundingClientRect(),xi=ri.left+ri.width/2,yi=ri.top+ri.height/2,ci=i%N,rI=Math.floor(i/N);
+    for(const [dc,dr] of [[1,0],[-1,0],[0,1],[0,-1]]){
+      const c2=ci+dc,r2=rI+dr;if(c2<0||r2<0||c2>=N||r2>=N)continue;
+      const j=r2*N+c2,o=groupOf(j);if(!o||o===g||o.parentNode!==tray)continue;
+      const rj=canv[j].getBoundingClientRect(),f=rj.width/s.pw;
+      const ex=rj.left+rj.width/2-dc*s.cw*f,ey=rj.top+rj.height/2-dr*s.ch*f;
+      if(Math.abs(ex-xi)<tol&&Math.abs(ey-yi)<tol)return o;
+    }
+  }
+  return null;
+}
+function join(dst,src){
+  // keep dst's pieces where they are and add src's pieces next to them
+  const before=dst._b,left=parseFloat(dst.style.left)||0,top=parseFloat(dst.style.top)||0;
+  const froms=src._m.map(i=>canv[i].getBoundingClientRect());
+  src._m.forEach(i=>dst.appendChild(canv[i]));dst._m=dst._m.concat(src._m);src.remove();
+  const s=tsz(),b=bounds(dst._m);
+  layoutGroup(dst);
+  if(!strip())setPos(dst,left+(b.c0-before.c0)*s.cw,top+(b.r0-before.r0)*s.ch);
+  if(!strip())src._m.forEach((i,k)=>flip(canv[i],froms[k]));
+  if(!strip())tray.appendChild(dst);
+}
+function drop(){
+  const c=cur;if(!c)return;cur=null;const g=c.g;
+  removeEventListener('pointermove',move);removeEventListener('pointerup',drop);removeEventListener('pointercancel',drop);
+  hot&&hot.classList.remove('hot');
+  const gr=g.getBoundingClientRect(),cr=c.cv.getBoundingClientRect(),cx=cr.left+cr.width/2,cy=cr.top+cr.height/2,tr=tray.getBoundingClientRect();
+  const ph=$('ph');
+  if(hot&&hot.dataset.i===c.cv.dataset.i){
+    // the whole group drops into place
+    const froms=g._m.map(i=>canv[i].getBoundingClientRect());
+    g._m.forEach((i,k)=>placeOnBoard(i,froms[k]));g.remove();ph.remove();
+    if(placed===N*N)win();
+  }else if(!hot&&findJoin(g)){
+    const o=findJoin(g);g.classList.remove('drag');ph.remove();g.style.left=g.style.top='';join(o,g);
+  }else if(!hot&&cx>=tr.left&&cx<=tr.right&&cy>=tr.top&&cy<=tr.bottom){
+    g.classList.remove('drag');ph.remove();
+    if(false){}
+    else if(strip()){
+      const near=[...tray.querySelectorAll('.grp')].find(q=>{const b=q.getBoundingClientRect();return b.left+b.width/2>cx});
+      near?tray.insertBefore(g,near):tray.appendChild(g);layoutGroup(g);
+    }else{tray.appendChild(g);setPos(g,gr.left-tr.left,gr.top-tr.top)}
+  }else{g.classList.remove('drag');ph.replaceWith(g);layoutGroup(g);flip(g,gr)}
+  hot=null;save();
+}
+$('shuffle').onclick=start;$('again').onclick=start;
+$('next').onclick=()=>{const i=P.indexOf(curP);location.hash='play-'+P[(i+1)%P.length].id};
+$('peek').onclick=e=>{const on=ghost.classList.toggle('on');e.currentTarget.setAttribute('aria-pressed',on)};
+badges();
+
+// ---------- routing ----------
+function route(){
+  const h=location.hash.slice(1),p=h.startsWith('play-')&&P.find(x=>'play-'+x.id===h);
+  const pa=h.startsWith('painter-')&&painters.find(a=>'painter-'+slug(a)===h),list=h==='puzzles'||!!pa;
+  if(list){filt=pa||'All';renderAll()}
+  if(!p&&typeof badges==='function')badges();
+  $('v-home').hidden=!!(p||list);$('v-puzzles').hidden=!list;$('v-play').hidden=!p;
+  if(p)play(p);else{loadTok++;clearInterval(timer)}
+  scrollTo(0,0);if(!p&&!list)lit();
+  document.title=p?p.t+' · Piece by Pieces':list?(pa||'All puzzles')+' · Piece by Pieces':'Piece by Pieces';
+}
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
